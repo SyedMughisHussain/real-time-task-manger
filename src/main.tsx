@@ -1,13 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./app/index.css";
 import App from "./app/App";
-import { ClerkProvider } from "@clerk/react";
+import { CssBaseline, ThemeProvider } from "@mui/material";
+import theme from "./theme";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ClerkProvider publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY}>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
       <App />
-    </ClerkProvider>
-  </StrictMode>
+    </ThemeProvider>
+  </StrictMode>,
 );
